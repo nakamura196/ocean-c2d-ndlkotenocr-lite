@@ -1,4 +1,4 @@
-# ocean-c2d-ndlkotenocr
+# ocean-c2d-ndlkotenocr-lite
 
 [NDL Koten OCR-Lite](https://github.com/ndl-lab/ndlkotenocr-lite) (the National Diet Library's OCR for pre-modern Japanese books) packaged as an algorithm for [Ocean Protocol Compute-to-Data](https://docs.oceanprotocol.com/developers/compute-to-data).
 
@@ -13,7 +13,7 @@ It runs on CPU only, so it fits a small compute environment (tested with 2 CPUs 
 | `scripts/smoke-test.sh` | Runs the image the way Ocean Node does (uid 1000, no network) on one sample page. |
 | `.github/workflows/image.yml` | Builds the image for `linux/amd64`, runs the smoke test, and pushes it to `ghcr.io`. |
 
-The image is published at `ghcr.io/nakamura196/ocean-c2d-ndlkotenocr`.
+The image is published at `ghcr.io/nakamura196/ocean-c2d-ndlkotenocr-lite`.
 
 ## Registering it as an Ocean algorithm
 
@@ -21,8 +21,8 @@ Use these values in the algorithm publish form:
 
 | Field | Value |
 | --- | --- |
-| File URL | `https://raw.githubusercontent.com/nakamura196/ocean-c2d-ndlkotenocr/<commit>/algorithm/c2d_entrypoint.py` (pin a commit, not a branch) |
-| Docker image | `ghcr.io/nakamura196/ocean-c2d-ndlkotenocr` |
+| File URL | `https://raw.githubusercontent.com/nakamura196/ocean-c2d-ndlkotenocr-lite/<commit>/algorithm/c2d_entrypoint.py` (pin a commit, not a branch) |
+| Docker image | `ghcr.io/nakamura196/ocean-c2d-ndlkotenocr-lite` |
 | Tag | a release tag such as `1.0.0` |
 | Checksum | the image digest (`sha256:…`), shown in the summary of the workflow run that pushed the tag |
 | Entrypoint | `python $ALGO` |
@@ -51,8 +51,8 @@ plus `ocr-summary.json` with the number of lines and characters and the time tak
 ## Local test
 
 ```sh
-docker build -t ocean-c2d-ndlkotenocr:local .
-scripts/smoke-test.sh ocean-c2d-ndlkotenocr:local
+docker build -t ocean-c2d-ndlkotenocr-lite:local .
+scripts/smoke-test.sh ocean-c2d-ndlkotenocr-lite:local
 ```
 
 The sample page is from 歳旦発句牒 (NDL Digital Collections, [pid 2534020](https://dl.ndl.go.jp/pid/2534020), public domain).

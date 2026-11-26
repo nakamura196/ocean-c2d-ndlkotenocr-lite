@@ -43,7 +43,7 @@ ENV PYTHONUNBUFFERED=1 \
     NDLKOTENOCR_HOME=/ndlkotenocr/src \
     NDLKOTENOCR_COMMIT=${UPSTREAM_COMMIT}
 
-LABEL org.opencontainers.image.source="https://github.com/nakamura196/ocean-c2d-ndlkotenocr" \
+LABEL org.opencontainers.image.source="https://github.com/nakamura196/ocean-c2d-ndlkotenocr-lite" \
       org.opencontainers.image.description="NDL Koten OCR-Lite for Ocean Protocol Compute-to-Data" \
       org.opencontainers.image.licenses="CC-BY-4.0"
 

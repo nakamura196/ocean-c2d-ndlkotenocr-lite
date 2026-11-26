@@ -30,12 +30,12 @@ jobs:
           context: .
           platforms: linux/amd64
           load: true
-          tags: ocean-c2d-ndlkotenocr:test
+          tags: ocean-c2d-ndlkotenocr-lite:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Smoke test (uid 1000, no network)
-        run: scripts/smoke-test.sh ocean-c2d-ndlkotenocr:test
+        run: scripts/smoke-test.sh ocean-c2d-ndlkotenocr-lite:test
 
       - id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
