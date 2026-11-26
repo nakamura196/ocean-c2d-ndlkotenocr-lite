@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Do not pick up a release in its first days (supply-chain attacks are
+    # usually detected and pulled within that window). Security updates
+    # ignore the cooldown.
+    cooldown:
+      default-days: 5
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # github-actions does not support semver-*-days.
+    cooldown:
+      default-days: 5
