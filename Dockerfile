@@ -18,7 +18,7 @@ FROM scratch AS upstream
 ARG UPSTREAM_COMMIT
 ADD --keep-git-dir=false https://github.com/ndl-lab/ndlkotenocr-lite.git#${UPSTREAM_COMMIT} /
 
-FROM python:3.11-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 # Shared libraries needed by onnxruntime / pillow / pypdfium2.
 RUN apt-get update \
